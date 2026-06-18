@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Ajar: Perbandingan Trigonometri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Custom scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #a7f3d0; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #059669; 
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden text-slate-800">
+
+    <header class="bg-emerald-700 text-white p-4 shadow-md z-20 flex justify-between items-center shrink-0">
+        <h1 class="text-xl font-bold flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+            Matematika: Trigonometri
+        </h1>
+        <button id="btn-home-header" onclick="showView('home-view')" class="hidden bg-emerald-800 hover:bg-emerald-900 px-4 py-1.5 rounded-lg border border-emerald-600 text-sm font-semibold transition-colors flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            Menu Utama
+        </button>
+    </header>
+
+    <main class="flex-1 relative overflow-hidden">
+
+        <section id="home-view" class="absolute inset-0 flex items-center justify-center bg-slate-50 fade-in z-10 overflow-y-auto">
+            <div class="max-w-3xl w-full p-6 text-center">
+                <div class="mb-10">
+                    <h2 class="text-4xl md:text-5xl font-extrabold text-emerald-800 mb-4">Perbandingan Trigonometri</h2>
+                    <p class="text-slate-600 text-lg">Pilih menu di bawah ini untuk mulai belajar atau menguji pemahamanmu.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <button onclick="showView('materi-view')" class="group bg-white p-8 rounded-2xl shadow-md hover:shadow-xl border-2 border-transparent hover:border-emerald-500 transition-all duration-300 transform hover:-translate-y-1 flex flex-col items-center">
+                        <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Materi</h3>
+                        <p class="text-slate-500 text-sm">Pelajari konsep dasar Sinus, Cosinus, dan Tangen.</p>
+                    </button>
+
+                    <button onclick="showView('latihan-view')" class="group bg-white p-8 rounded-2xl shadow-md hover:shadow-xl border-2 border-transparent hover:border-emerald-500 transition-all duration-300 transform hover:-translate-y-1 flex flex-col items-center">
+                        <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-slate-800 mb-2">Latihan</h3>
+                        <p class="text-slate-500 text-sm">Kerjakan soal sambil menyimak media interaktif.</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="materi-view" class="hidden absolute inset-0 bg-white overflow-y-auto custom-scrollbar fade-in z-10">
+            <div class="max-w-4xl mx-auto p-6 md:p-10">
+                <div class="flex items-center justify-between mb-8 border-b pb-4 border-emerald-100">
+                    <h2 class="text-3xl font-bold text-slate-800">Materi Perbandingan Trigonometri</h2>
+                    <button onclick="showView('home-view')" class="text-emerald-600 hover:text-emerald-800 font-semibold flex items-center gap-1">
+                        &larr; Kembali
+                    </button>
+                </div>
+                
+                <div class="prose max-w-none text-slate-700 leading-relaxed space-y-6">
+                    <p class="text-lg">
+                        Trigonometri adalah cabang matematika yang mempelajari hubungan antara panjang sisi dan sudut pada segitiga, khususnya segitiga siku-siku.
+                    </p>
+                    
+                    <div class="bg-emerald-50 p-6 rounded-xl border border-emerald-100 my-6">
+                        <h3 class="text-xl font-bold text-emerald-800 mb-4">Unsur Segitiga Siku-Siku</h3>
+                        <p class="mb-2">Misalkan kita memiliki sudut acuan <strong>θ (theta)</strong>, maka sisi-sisi segitiga diberi nama:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong>Sisi Depan (De):</strong> Sisi yang berada tepat di hadapan sudut θ.</li>
+                            <li><strong>Sisi Samping (Sa):</strong> Sisi yang berada di samping sudut θ (bukan sisi miring).</li>
+                            <li><strong>Sisi Miring / Hipotenusa (Mi):</strong> Sisi terpanjang yang berada di hadapan sudut siku-siku (90°).</li>
+                        </ul>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-slate-800 mt-8 mb-4">Rumus Dasar (Sindemi, Cossami, Tadesa)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="border-2 border-emerald-200 rounded-lg p-5 text-center bg-white shadow-sm">
+                            <div class="text-2xl font-bold text-emerald-600 mb-2">Sin θ</div>
+                            <div class="border-t-2 border-black inline-block px-4 py-1 mt-1 font-semibold">Sisi Depan</div>
+                            <div class="font-semibold">Sisi Miring</div>
+                            <p class="mt-3 text-sm text-slate-500">(De-Mi)</p>
+                        </div>
+                        <div class="border-2 border-emerald-200 rounded-lg p-5 text-center bg-white shadow-sm">
+                            <div class="text-2xl font-bold text-emerald-600 mb-2">Cos θ</div>
+                            <div class="border-t-2 border-black inline-block px-4 py-1 mt-1 font-semibold">Sisi Samping</div>
+                            <div class="font-semibold">Sisi Miring</div>
+                            <p class="mt-3 text-sm text-slate-500">(Sa-Mi)</p>
+                        </div>
+                        <div class="border-2 border-emerald-200 rounded-lg p-5 text-center bg-white shadow-sm">
+                            <div class="text-2xl font-bold text-emerald-600 mb-2">Tan θ</div>
+                            <div class="border-t-2 border-black inline-block px-4 py-1 mt-1 font-semibold">Sisi Depan</div>
+                            <div class="font-semibold">Sisi Samping</div>
+                            <p class="mt-3 text-sm text-slate-500">(De-Sa)</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 flex justify-center">
+                        <button onclick="showView('latihan-view')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-transform transform hover:scale-105 flex items-center gap-2">
+                            Lanjut ke Latihan
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="latihan-view" class="hidden absolute inset-0 flex flex-col md:flex-row bg-slate-200 fade-in z-10">
+            
+            <div class="w-full md:w-1/2 h-full bg-white p-6 md:p-8 overflow-y-auto custom-scrollbar flex flex-col shadow-[10px_0_15px_-3px_rgba(0,0,0,0.1)] z-20">
+                
+                <div id="quiz-container" class="flex-1 flex flex-col">
+                    <div id="quiz-box" class="bg-white flex-1 flex flex-col pt-2">
+                        
+                        <div class="flex justify-between items-center text-sm text-slate-500 mb-4 font-semibold shrink-0">
+                            <span id="question-counter" class="bg-slate-100 px-3 py-1 rounded-full">Soal 1 / 1</span>
+                            <span id="score-display" class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">Skor: 0</span>
+                        </div>
+
+                        <div class="w-full bg-gray-200 rounded-full h-2 mb-6 shrink-0">
+                            <div id="progress-bar" class="bg-emerald-600 h-2 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+
+                        <h3 id="question-text" class="text-xl md:text-2xl font-bold text-emerald-900 mb-8 leading-relaxed">
+                            Memuat pertanyaan...
+                        </h3>
+
+                        <div id="options-container" class="flex flex-col gap-3 mb-4">
+                            </div>
+
+                        <div id="feedback-container" class="mt-2 hidden p-4 rounded-lg text-base font-bold text-center"></div>
+
+                        <div class="flex-grow"></div>
+
+                        <button id="next-btn" class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl transition-colors hidden shadow-md">
+                            Lihat Hasil
+                        </button>
+                    </div>
+
+                    <div id="result-box" class="hidden bg-white border-2 border-slate-100 rounded-2xl p-8 shadow-sm flex-1 flex-col items-center justify-center text-center">
+                        <div class="w-24 h-24 bg-emerald-100 rounded-full flex items-center justify-center mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h2 class="text-3xl font-bold text-slate-800 mb-2">Latihan Selesai!</h2>
+                        <p class="text-slate-500 mb-8 font-medium">Ini adalah pencapaianmu:</p>
+                        <div class="text-6xl font-black text-emerald-600 mb-10" id="final-score">100</div>
+                        <div class="flex gap-4 w-full">
+                            <button onclick="showView('home-view')" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-3 px-4 rounded-xl transition-colors">
+                                Menu Utama
+                            </button>
+                            <button id="restart-btn" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition-colors shadow-md">
+                                Ulangi Latihan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-full md:w-1/2 h-[50vh] md:h-full relative group bg-black z-10">
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-slate-300 z-0 bg-slate-800">
+                    <svg class="animate-spin h-10 w-10 mb-4 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <p class="font-medium">Memuat Media Assemblr...</p>
+                </div>
+
+                <iframe 
+                    id="assemblr-iframe"
+                    src="" 
+                    class="absolute inset-0 w-full h-full border-0 z-10"
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- LOGIKA NAVIGASI VIEW ---
+        const views = ['home-view', 'materi-view', 'latihan-view'];
+        const btnHomeHeader = document.getElementById('btn-home-header');
+        const iframe = document.getElementById('assemblr-iframe');
+        
+        let isLatihanLoaded = false; // Mencegah iframe di-reload berulang kali
+
+        function showView(targetView) {
+            views.forEach(view => {
+                document.getElementById(view).classList.add('hidden');
+            });
+            document.getElementById(targetView).classList.remove('hidden');
+
+            if(targetView === 'home-view') {
+                btnHomeHeader.classList.add('hidden');
+            } else {
+                btnHomeHeader.classList.remove('hidden');
+            }
+
+            // Inisialisasi Iframe dan Kuis SAAT PERTAMA KALI menu Latihan diklik
+            if(targetView === 'latihan-view' && !isLatihanLoaded) {
+                iframe.src = "https://asblr.com/hAjpfi";
+                isLatihanLoaded = true;
+                restartQuiz();
+            }
+        }
+
+        // --- LOGIKA KUIS (HANYA 1 SOAL) ---
+        const quizData = [
+            {
+                question: "Simaklah video/media disamping dan pilihlah jawaban yang tepat!",
+                options: [
+                    "a. 4 meter", 
+                    "b. 4,10 meter", 
+                    "c. 4,15 meter", 
+                    "d. 4,5 meter", 
+                    "e. 5 meter"
+                ],
+                correct: 0 // Index 0 adalah "a. 4 meter"
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        const questionEl = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const feedbackContainer = document.getElementById('feedback-container');
+        const questionCounter = document.getElementById('question-counter');
+        const scoreDisplay = document.getElementById('score-display');
+        const progressBar = document.getElementById('progress-bar');
+        
+        const quizBox = document.getElementById('quiz-box');
+        const resultBox = document.getElementById('result-box');
+        const finalScoreEl = document.getElementById('final-score');
+        const restartBtn = document.getElementById('restart-btn');
+
+        function loadQuestion() {
+            answered = false;
+            feedbackContainer.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            optionsContainer.innerHTML = '';
+
+            const currentQ = quizData[currentQuestion];
+            questionEl.innerText = currentQ.question;
+            questionCounter.innerText = `Soal ${currentQuestion + 1} / ${quizData.length}`;
+            
+            // Progress Bar
+            const progress = ((currentQuestion) / quizData.length) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            currentQ.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.innerText = option;
+                btn.className = "w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-emerald-500 hover:bg-emerald-50 transition-all duration-200 font-semibold text-slate-700 focus:outline-none";
+                btn.onclick = () => selectAnswer(index, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(index, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const currentQ = quizData[currentQuestion];
+            const isCorrect = index === currentQ.correct;
+            const allButtons = optionsContainer.querySelectorAll('button');
+
+            allButtons.forEach((btn, i) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-emerald-500', 'hover:bg-emerald-50');
+                
+                if (i === currentQ.correct) {
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                    btn.innerHTML += `<span class="float-right text-emerald-600">✓ Benar</span>`;
+                } else if (i === index && !isCorrect) {
+                    btn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
+                    btn.innerHTML += `<span class="float-right text-rose-600">✗ Salah</span>`;
+                } else {
+                    btn.classList.add('opacity-50', 'bg-slate-50');
+                }
+            });
+
+            if (isCorrect) {
+                score += 100; 
+                scoreDisplay.innerText = `Skor: ${score}`;
+                feedbackContainer.innerText = "Luar biasa! Jawaban Anda Tepat.";
+                feedbackContainer.className = "mt-4 p-3 rounded-xl text-base font-bold text-center bg-emerald-100 text-emerald-800 block fade-in";
+            } else {
+                feedbackContainer.innerText = "Sayang sekali, jawaban kurang tepat.";
+                feedbackContainer.className = "mt-4 p-3 rounded-xl text-base font-bold text-center bg-rose-100 text-rose-800 block fade-in";
+            }
+
+            nextBtn.classList.remove('hidden');
+            nextBtn.innerText = "Selesai & Lihat Hasil";
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        });
+
+        function showResult() {
+            quizBox.classList.add('hidden');
+            resultBox.classList.remove('hidden');
+            resultBox.classList.add('flex');
+            progressBar.style.width = `100%`;
+            finalScoreEl.innerText = score;
+            
+            if(score === 100) finalScoreEl.className = "text-6xl font-black text-emerald-500 mb-10";
+            else finalScoreEl.className = "text-6xl font-black text-rose-500 mb-10";
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            scoreDisplay.innerText = `Skor: 0`;
+            quizBox.classList.remove('hidden');
+            resultBox.classList.add('hidden');
+            resultBox.classList.remove('flex');
+            
+            loadQuestion();
+        }
+
+        // --- MENGATASI RELOAD (Opsional, agar jika ada tombol yang tidak sengaja tertekan tidak nge-bug) ---
+        restartBtn.addEventListener('click', restartQuiz);
+
+    </script>
+</body>
+</html>
